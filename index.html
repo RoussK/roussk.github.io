@@ -1,25 +1,116 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-accent="cyber">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoussK | Links</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={darkMode:'class'}</script>
-<style>
-:root{--accent:#38bdf8}
-html[data-accent="emerald"]{--accent:#34d399}
-html[data-accent="sunset"]{--accent:#fb923c}
-html[data-accent="mono"],html[data-accent="monochrome"]{--accent:#a1a1aa}
-body{background:#f1f5f9}
-html.dark body{background:#0b0f19}
-.ambient-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%)}
-.glass-card{background:rgba(255,255,255,.75);border:1px solid rgba(148,163,184,.3);backdrop-filter:blur(14px)}
-html.dark .glass-card{background:rgba(17,24,39,.75);border-color:rgba(255,255,255,.1)}
-.glass-card-hover{transition:transform .2s,border-color .2s}
-.glass-card-hover:hover{transform:translateY(-2px);border-color:var(--accent)}
-.social-btn .tooltip{opacity:0;transform:translateX(-50%);pointer-events:none;transition:opacity .2s}
-.social-btn:hover .tooltip{opacity:1}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Rivera — Links</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root, [data-accent="cyber"] {
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --glow-1: rgba(56, 189, 248, 0.22);
+            --glow-2: rgba(129, 140, 248, 0.20);
+        }
+        [data-accent="emerald"] {
+            --accent: #34d399;
+            --accent-2: #22d3ee;
+            --glow-1: rgba(52, 211, 153, 0.22);
+            --glow-2: rgba(34, 211, 238, 0.18);
+        }
+        [data-accent="sunset"] {
+            --accent: #fb7185;
+            --accent-2: #fb923c;
+            --glow-1: rgba(251, 113, 133, 0.24);
+            --glow-2: rgba(251, 146, 60, 0.20);
+        }
+        [data-accent="monochrome"] {
+            --accent: #e2e8f0;
+            --accent-2: #94a3b8;
+            --glow-1: rgba(226, 232, 240, 0.14);
+            --glow-2: rgba(148, 163, 184, 0.14);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        html.dark body {
+            background-color: #070b14;
+        }
+
+        /* Ambient background glow */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 15%, var(--glow-1), transparent 42%),
+                radial-gradient(circle at 85% 25%, var(--glow-2), transparent 45%),
+                radial-gradient(circle at 50% 90%, var(--glow-1), transparent 50%);
+            filter: blur(40px);
+            opacity: 0.9;
+        }
+
+        /* Glassmorphism cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+        }
+        html.dark .glass-card {
+            background: rgba(15, 23, 42, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.65);
+        }
+
+        .glass-card-hover {
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 18px 36px -14px var(--glow-1);
+        }
+
+        /* Social tooltip */
+        .social-btn .tooltip {
+            opacity: 0;
+            transform: translate(-50%, 6px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .social-btn:hover .tooltip {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* Custom scrollbar for drawer */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 999px;
+        }
 
         /* Pulse animation for status badge */
         @keyframes pulse-dot {
@@ -31,7 +122,7 @@ html.dark .glass-card{background:rgba(17,24,39,.75);border-color:rgba(255,255,25
         }
     </style>
 </head>
-<body class="text-slate-100 dark:text-slate-100 text-slate-900 min-h-screen antialiased selection:bg-sky-500/30">
+<body class="text-slate-900 dark:text-slate-100 min-h-screen antialiased selection:bg-sky-500/30">
 
     <!-- Ambient Gradient Layer -->
     <div class="ambient-bg"></div>
@@ -47,24 +138,65 @@ html.dark .glass-card{background:rgba(17,24,39,.75);border-color:rgba(255,255,25
 
     <!-- Top Action Bar -->
     <header class="w-full max-w-2xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
+        <button id="themeToggle" type="button" aria-label="Toggle dark or light mode"
+            class="glass-card glass-card-hover w-10 h-10 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 active:scale-95">
+            <!-- Sun (shown in dark mode) -->
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <!-- Moon (shown in light mode) -->
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+        </button>
 
-        <span class="font-bold">RoussK</span>
-        <div class="flex gap-2">
-            <button id="themeToggle" type="button" class="glass-card rounded-full px-3 py-1.5 text-xs">Theme</button>
-            <button id="shareBtn" type="button" class="glass-card rounded-full px-3 py-1.5 text-xs">Share</button>
-        </div>
+        <button id="shareBtn" type="button"
+            class="glass-card glass-card-hover px-3.5 h-10 rounded-full inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+            </svg>
+            Share
+        </button>
     </header>
-    <main class="w-full max-w-2xl mx-auto px-4 pb-10">
-        <section class="text-center py-6">
-            <img id="profileAvatar" alt="Profile picture" class="w-24 h-24 rounded-full object-cover mx-auto mb-3" style="border:3px solid var(--accent)">
-            <h1 id="profileName" class="text-2xl font-bold dark:text-white"></h1>
-            <p id="profileHandle" class="text-sm" style="color:var(--accent)"></p>
-            <p id="profileStatus" class="inline-block glass-card rounded-full px-3 py-1 text-xs mt-2"></p>
-            <p id="profileBio" class="text-sm text-slate-600 dark:text-slate-300 mt-3 max-w-md mx-auto"></p>
-            <div id="socialRow" class="flex justify-center flex-wrap gap-2 mt-4"></div>
+
+    <!-- Main Profile & Links Container -->
+    <main class="w-full max-w-2xl mx-auto px-4 pt-4 pb-16">
+        <!-- Profile Header -->
+        <section class="text-center flex flex-col items-center">
+            <div class="relative mb-4">
+                <div class="absolute -inset-1 rounded-full opacity-75 blur-md" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));"></div>
+                <img id="profileAvatar"
+                     src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80"
+                     onerror="this.src='https://placehold.co/300x300/1e293b/38bdf8?text=AR'"
+                     alt="Profile avatar"
+                     class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-white/80 dark:border-slate-900 shadow-xl">
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-3">
+                <span class="w-2 h-2 rounded-full status-pulse" style="background-color: var(--accent);"></span>
+                <span id="profileStatus">Open for collabs</span>
+            </div>
+
+            <h1 id="profileName" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Alex Rivera
+            </h1>
+            <p id="profileHandle" class="text-sm font-medium mt-0.5" style="color: var(--accent);">
+                @alexrivera.dev
+            </p>
+            <p id="profileBio" class="max-w-md text-sm text-slate-600 dark:text-slate-400 leading-relaxed mt-3">
+                Product designer & creative technologist building sleek web apps, AI workflows, and modern UI systems. Sharing weekly breakdowns.
+            </p>
+
+            <!-- Social Icon Row -->
+            <div id="socialRow" class="mt-5 flex flex-wrap items-center justify-center gap-2.5"></div>
         </section>
-        <section id="featuredSection" class="mb-4"></section>
-        <section id="linksContainer" class="space-y-4"></section>
+
+        <!-- Featured Bento Card -->
+        <section id="featuredSection" class="mt-8"></section>
+
+        <!-- Categorized Link Stack -->
+        <section id="linksContainer" class="mt-6 space-y-5"></section>
 
         <!-- Minimal Footer -->
         <footer class="mt-12 text-center space-y-2">
@@ -173,7 +305,30 @@ html.dark .glass-card{background:rgba(17,24,39,.75);border-color:rgba(255,255,25
     </div>
 
     <!-- Share Modal -->
-<label class="block text-xs">Name<input id="inputName" type="text" class="w-full mt-1 px-3 py-2 rounded-lg bg-white dark:bg-white/5 border border-slate-300/60 dark:border-white/10"></label><label class="block text-xs">Handle<input id="inputHandle" type="text" class="w-full mt-1 px-3 py-2 rounded-lg bg-white dark:bg-white/5 border border-slate-300/60 dark:border-white/10"></label><label class="block text-xs">Status<input id="inputStatus" type="text" class="w-full mt-1 px-3 py-2 rounded-lg bg-white dark:bg-white/5 border border-slate-300/60 dark:border-white/10"></label><label class="block text-xs">Bio<input id="inputBio" type="text" class="w-full mt-1 px-3 py-2 rounded-lg bg-white dark:bg-white/5 border border-slate-300/60 dark:border-white/10"></label><label class="block text-xs">Picture URL<input id="inputAvatar" type="text" class="w-full mt-1 px-3 py-2 rounded-lg bg-white dark:bg-white/5 border border-slate-300/60 dark:border-white/10"></label><div class="flex justify-between items-center pt-2"><span class="text-sm font-bold">Links</span><button id="addLinkBtn" type="button" class="text-xs underline">+ Add link</button></div><div id="editorLinksList" class="space-y-3"></div>
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-slate-900 dark:text-white relative">
+            <button id="closeShareModal" type="button" aria-label="Close share modal"
+                class="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <h3 class="text-lg font-bold tracking-tight">Share this profile</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Copy the link below to share your bio hub anywhere.</p>
+
+            <div class="mt-4 flex items-center gap-2">
+                <input id="shareUrlInput" type="text" readonly
+                    class="flex-1 px-3.5 py-2.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-black/30 border border-slate-300/70 dark:border-white/10 outline-none">
+                <button id="copyUrlBtn" type="button"
+                    class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-950 shrink-0 transition active:scale-95"
+                    style="background-color: var(--accent);">
+                    Copy
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Built-in Customization Drawer (Owner-Only Admin Dashboard) -->
     <div id="drawerBackdrop" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] hidden opacity-0 transition-opacity duration-300"></div>
     <aside id="editDrawer"
@@ -203,7 +358,6 @@ html.dark .glass-card{background:rgba(17,24,39,.75);border-color:rgba(255,255,25
 
         <!-- Drawer Scrollable Body -->
         <div class="flex-1 overflow-y-auto custom-scroll p-6 space-y-6">
-            
             <!-- Accent Theme Picker -->
             <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Accent Theme</label>
@@ -235,15 +389,33 @@ html.dark .glass-card{background:rgba(17,24,39,.75);border-color:rgba(255,255,25
             </div>
 
             <!-- Profile Details -->
+            <div class="space-y-3">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Profile Details</label>
+                <input id="inputName" type="text" placeholder="Display Name"
+                    class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-100/80 dark:bg-black/30 border border-slate-300/60 dark:border-white/10 text-slate-900 dark:text-white outline-none">
+                <input id="inputHandle" type="text" placeholder="@handle"
+                    class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-100/80 dark:bg-black/30 border border-slate-300/60 dark:border-white/10 text-slate-900 dark:text-white outline-none">
+                <input id="inputStatus" type="text" placeholder="Status Badge"
+                    class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-100/80 dark:bg-black/30 border border-slate-300/60 dark:border-white/10 text-slate-900 dark:text-white outline-none">
+                <input id="inputAvatar" type="url" placeholder="Avatar Image URL"
+                    class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-100/80 dark:bg-black/30 border border-slate-300/60 dark:border-white/10 text-slate-900 dark:text-white outline-none">
+                <textarea id="inputBio" rows="3" placeholder="Short bio"
+                    class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-100/80 dark:bg-black/30 border border-slate-300/60 dark:border-white/10 text-slate-900 dark:text-white outline-none"></textarea>
+            </div>
 
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] glass-card rounded-full px-4 py-2 text-sm opacity-0 translate-y-3 transition pointer-events-none"><span id="toastMessage"></span></div>
-    <div id="shareModal" class="hidden fixed inset-0 z-[60] bg-black/60 items-center justify-center p-4">
-        <div class="glass-card rounded-2xl p-5 w-full max-w-sm space-y-3">
-            <p class="font-bold">Share this page</p>
-            <input id="shareUrlInput" readonly class="w-full px-3 py-2 rounded-lg text-xs text-slate-900">
-            <div class="flex justify-end gap-3 text-sm"><button id="closeShareModal" type="button">Close</button><button id="copyUrlBtn" type="button" class="font-bold">Copy link</button></div>
+            <!-- Links Manager -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Links</label>
+                    <button id="addLinkBtn" type="button"
+                        class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-950 transition active:scale-95"
+                        style="background-color: var(--accent);">
+                        + Add Link
+                    </button>
+                </div>
+                <div id="editorLinksList" class="space-y-2.5"></div>
+            </div>
         </div>
-    </div>
 
         <!-- Drawer Footer -->
         <div class="p-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-2">
@@ -262,26 +434,31 @@ html.dark .glass-card{background:rgba(17,24,39,.75);border-color:rgba(255,255,25
     </aside>
 
     <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold shadow-xl">
+            <span id="toastMessage">Saved</span>
+        </div>
+    </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
         // 1. FIREBASE CONFIGURATION (Replace with your project values for GitHub Pages)
         // =========================================================================
         const FIREBASE_CONFIG = {
-            apiKey: "AIzaSyAAx32hBf5DHPLZiQRqPr65Mo_njNwFrZg",
-            authDomain: "roussk-b962e.firebaseapp.com",
-            projectId: "roussk-b962e",
-            storageBucket: "roussk-b962e.firebasestorage.app",
-            messagingSenderId: "45444055239",
-            appId: "1:45444055239:web:d8275ec8167795902efee2"
+            apiKey: "YOUR_FIREBASE_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
         };
 
         // Restrict edits strictly to this Firebase Auth UID (also used in Firestore Rules)
-        const DEFAULT_OWNER_UID = "MCLX5hkQaTaioEdjG2SmIX6fn0t2";
+        const DEFAULT_OWNER_UID = "YOUR_OWNER_UID";
 
         const LOCAL_CONFIG_KEY = "modern_biolink_firebase_override_v1";
         const LOCAL_OWNER_KEY = "modern_biolink_owner_uid_v1";
@@ -308,7 +485,6 @@ html.dark .glass-card{background:rgba(17,24,39,.75);border-color:rgba(255,255,25
         }
 
         const activeConfig = getEffectiveConfig();
-        const ownerUid = getEffectiveOwnerUid();
         const isFirebaseConfigured = Boolean(
             activeConfig &&
             activeConfig.apiKey &&
@@ -322,7 +498,6 @@ html.dark .glass-card{background:rgba(17,24,39,.75);border-color:rgba(255,255,25
         let db = null;
         let currentUser = null;
         let isOwner = false;
-        let unsubscribeProfile = null;
 
         if (isFirebaseConfigured) {
             try {
@@ -334,27 +509,37 @@ html.dark .glass-card{background:rgba(17,24,39,.75);border-color:rgba(255,255,25
             }
         }
 
-        /**
-         * Default Creator / Tech Content Data
-         */
         const DEFAULT_DATA = {
-            name: "RoussK",
-            handle: "@rsk_roussk",
-            status: "Open for logo projects",
-            bio: "Streamer and logo designer.",
+            name: "Alex Rivera",
+            handle: "@alexrivera.dev",
+            status: "Open for collabs",
+            bio: "Product designer & creative technologist building sleek web apps, AI workflows, and modern UI systems. Sharing weekly breakdowns.",
             avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80",
             accent: "cyber",
             defaultDarkMode: true,
             darkMode: true,
-            socials: [ { name: "TikTok", url: "https://www.tiktok.com/@rsk_roussk", icon: "tiktok" } ],
+            socials: [
+                { name: "YouTube", url: "https://youtube.com", icon: "youtube" },
+                { name: "Instagram", url: "https://instagram.com", icon: "instagram" },
+                { name: "TikTok", url: "https://tiktok.com", icon: "tiktok" },
+                { name: "Discord", url: "https://discord.com", icon: "discord" },
+                { name: "X / Twitter", url: "https://x.com", icon: "twitter" },
+                { name: "Email", url: "mailto:hello@alexrivera.dev", icon: "email" }
+            ],
             featured: {
-                badge: "Follow me",
-                title: "RoussK on TikTok",
-                subtitle: "Streams and design content",
-                url: "https://www.tiktok.com/@rsk_roussk",
+                badge: "Latest Video",
+                title: "Building a Minimal Bento UI Kit from Scratch",
+                subtitle: "Full Figma + Tailwind CSS walkthrough • 14 min watch",
+                url: "https://youtube.com",
                 image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
             },
-            links: [ { id: "l1", category: "Links", title: "My TikTok", subtitle: "@rsk_roussk", url: "https://www.tiktok.com/@rsk_roussk", icon: "link" } ]
+            links: [
+                { id: "l1", category: "Featured Resources", title: "Portfolio & Case Studies", subtitle: "Selected product design & front-end engineering work", url: "https://example.com/portfolio", icon: "sparkles" },
+                { id: "l2", category: "Featured Resources", title: "Glassmorphism UI Component Pack", subtitle: "45+ copy-paste Tailwind & React components", url: "https://example.com/uikit", icon: "layers" },
+                { id: "l3", category: "Community & Newsletter", title: "Weekly Design Engineering Notes", subtitle: "Join 12,400+ readers getting tactical UI tips", url: "https://example.com/newsletter", icon: "mail" },
+                { id: "l4", category: "Community & Newsletter", title: "Book a 1:1 Advisory Call", subtitle: "Portfolio reviews, system architecture & growth", url: "https://example.com/book", icon: "calendar" },
+                { id: "l5", category: "Gear & Setup", title: "My 2026 Desk Setup & Tech Stack", subtitle: "Monitors, mechanical keyboards, camera & apps", url: "https://example.com/setup", icon: "cpu" }
+            ]
         };
 
         let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -401,7 +586,6 @@ service cloud.firestore {
 }`;
         }
 
-        // Crisp SVG Icon Library
         function getIconSvg(name, className = "w-5 h-5") {
             const icons = {
                 youtube: `<svg class="${className}" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
@@ -464,6 +648,16 @@ service cloud.firestore {
                 label.textContent = "Admin";
                 signedInAs.textContent = "Owner session active";
             }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
 
         function renderPage() {
@@ -551,6 +745,7 @@ service cloud.firestore {
 
         function renderEditorLinks() {
             const list = document.getElementById('editorLinksList');
+            if (!list) return;
             list.innerHTML = state.links.map((link, idx) => `
                 <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-black/30 border border-slate-300/60 dark:border-white/10 space-y-2">
                     <div class="flex items-center justify-between gap-2">
@@ -635,7 +830,6 @@ service cloud.firestore {
             }
         }
 
-        // Toast Helper
         let toastTimer;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -647,21 +841,12 @@ service cloud.firestore {
             }, 2400);
         }
 
-        function escapeHtml(str) {
-            if (!str) return "";
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-
-        // Drawer & Auth Modals
         const editDrawer = document.getElementById('editDrawer');
         const drawerBackdrop = document.getElementById('drawerBackdrop');
         const authModal = document.getElementById('authModal');
         const setupModal = document.getElementById('setupModal');
+        const shareModal = document.getElementById('shareModal');
+        const shareUrlInput = document.getElementById('shareUrlInput');
 
         function openDrawer() {
             document.getElementById('inputName').value = state.name;
@@ -721,10 +906,6 @@ service cloud.firestore {
             }
         }
 
-        // Share Modal
-        const shareModal = document.getElementById('shareModal');
-        const shareUrlInput = document.getElementById('shareUrlInput');
-
         function openShareModal() {
             const cleanUrl = (window.location.href || "https://example.github.io").split("#")[0];
             shareUrlInput.value = cleanUrl;
@@ -737,7 +918,6 @@ service cloud.firestore {
             shareModal.classList.remove('flex');
         }
 
-        // Event Listeners
         document.getElementById('themeToggle').addEventListener('click', () => {
             state.darkMode = !state.darkMode;
             saveVisitorThemeOverride(state.darkMode);
@@ -769,13 +949,12 @@ service cloud.firestore {
                 try {
                     await signOut(auth);
                     showToast("Signed out");
-                } catch (err) {
+                } catch (_) {
                     showToast("Sign out failed");
                 }
             }
         });
 
-        // Owner Email/Password Sign-In
         document.getElementById('authForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const errEl = document.getElementById('authError');
@@ -814,7 +993,6 @@ service cloud.firestore {
             }
         });
 
-        // Setup Modal Actions
         document.getElementById('saveLocalConfigBtn').addEventListener('click', () => {
             const uidVal = document.getElementById('setupOwnerUid').value.trim();
             const cfgRaw = document.getElementById('setupConfigJson').value.trim();
@@ -857,7 +1035,6 @@ service cloud.firestore {
             document.body.removeChild(temp);
         });
 
-        // Share Modal Events
         document.getElementById('shareBtn').addEventListener('click', openShareModal);
         document.getElementById('closeShareModal').addEventListener('click', closeShareModal);
         shareModal.addEventListener('click', (e) => { if (e.target === shareModal) closeShareModal(); });
@@ -873,7 +1050,6 @@ service cloud.firestore {
             }
         });
 
-        // Live Profile Input Bindings (in-memory until Publish)
         ['inputName', 'inputHandle', 'inputStatus', 'inputBio', 'inputAvatar'].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
@@ -891,43 +1067,33 @@ service cloud.firestore {
             });
         });
 
-        const defaultThemeSelect = document.getElementById('defaultThemeSelect');
-        if (defaultThemeSelect) {
-            defaultThemeSelect.addEventListener('change', (e) => {
-                state.defaultDarkMode = e.target.value === "dark";
-                state.darkMode = state.defaultDarkMode;
-                applyTheme();
-            });
-        }
+        document.getElementById('defaultThemeSelect').addEventListener('change', (e) => {
+            state.defaultDarkMode = e.target.value === "dark";
+            state.darkMode = state.defaultDarkMode;
+            applyTheme();
+        });
 
-        const addLinkBtn = document.getElementById('addLinkBtn');
-        if (addLinkBtn) {
-            addLinkBtn.addEventListener('click', () => {
-                state.links.unshift({
-                    id: 'l_' + Date.now(),
-                    category: "Featured Resources",
-                    title: "New Awesome Link",
-                    subtitle: "Tap to edit this subtitle",
-                    url: "https://example.com",
-                    icon: "link"
-                });
-                renderPage();
-                renderEditorLinks();
-                showToast("New link added (click Publish to save)");
+        document.getElementById('addLinkBtn').addEventListener('click', () => {
+            state.links.unshift({
+                id: 'l_' + Date.now(),
+                category: "Featured Resources",
+                title: "New Awesome Link",
+                subtitle: "Tap to edit this subtitle",
+                url: "https://example.com",
+                icon: "link"
             });
-        }
+            renderPage();
+            renderEditorLinks();
+            showToast("New link added (click Publish to save)");
+        });
 
-        const resetDataBtn = document.getElementById('resetDataBtn');
-        if (resetDataBtn) {
-            resetDataBtn.addEventListener('click', () => {
-                state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                renderPage();
-                openDrawer();
-                showToast("Reset to defaults (click Publish to save)");
-            });
-        }
+        document.getElementById('resetDataBtn').addEventListener('click', () => {
+            state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            renderPage();
+            openDrawer();
+            showToast("Reset to defaults (click Publish to save)");
+        });
 
-        // Public Firestore Profile Listener + Auth State
         function startPublicProfileListener() {
             if (!isFirebaseConfigured || !db) {
                 state = loadPreviewData();
@@ -937,7 +1103,7 @@ service cloud.firestore {
             }
 
             const profileRef = doc(db, "bioProfiles", "main");
-            unsubscribeProfile = onSnapshot(profileRef, (snap) => {
+            onSnapshot(profileRef, (snap) => {
                 if (snap.exists()) {
                     const remote = snap.data();
                     state = { ...DEFAULT_DATA, ...remote };
@@ -972,7 +1138,6 @@ service cloud.firestore {
             }
         });
 
-        // Initial Render
         document.getElementById('footerYear').textContent = new Date().getFullYear();
         state.darkMode = loadVisitorThemeOverride(DEFAULT_DATA.defaultDarkMode);
         renderPage();
